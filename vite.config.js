@@ -88,7 +88,9 @@ export default ({ mode }) =>
           ],
         },
       }),
-      viteCompression(),
+      viteCompression({
+        deleteOriginFile: false,
+      }),
     ],
     server: {
       port: "3000",

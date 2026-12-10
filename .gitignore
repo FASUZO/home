@@ -9,8 +9,10 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-deploy
 dist-ssr
 *.local
+*.tar.gz
 
 # Editor directories and files
 .vscode/*

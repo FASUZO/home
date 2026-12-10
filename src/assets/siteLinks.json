@@ -1,37 +1,32 @@
 [
   {
-    "icon": "Blog",
-    "name": "博客",
-    "link": "https://blog.imsyy.top/"
+    "icon": "Compass",
+    "name": "导航",
+    "desc": "自建起始页与常用入口",
+    "link": "https://nav.suzo.top/"
+  },
+  {
+    "icon": "Code",
+    "name": "代码仓库",
+    "desc": "Gitea 私有代码托管",
+    "link": "https://git.suzo.top/"
+  },
+  {
+    "icon": "Database",
+    "name": "元件库",
+    "desc": "电子元件库存与检索",
+    "link": "https://part.suzo.top/"
   },
   {
     "icon": "Cloud",
-    "name": "网盘",
-    "link": "https://pan.imsyy.top/"
+    "name": "文件",
+    "desc": "私有云盘与在线预览",
+    "link": "https://file.suzo.top/login?redirect=/files/"
   },
   {
-    "icon": "CompactDisc",
-    "name": "音乐",
-    "link": "https://music.imsyy.top/"
-  },
-  {
-    "icon": "Compass",
-    "name": "起始页",
-    "link": "https://nav.imsyy.top/"
-  },
-  {
-    "icon": "Book",
-    "name": "网址集",
-    "link": "https://web.imsyy.top/"
-  },
-  {
-    "icon": "Fire",
-    "name": "今日热榜",
-    "link": "https://hot.imsyy.top/"
-  },
-  {
-    "icon": "LaptopCode",
-    "name": "站点监测",
-    "link": "https://status.imsyy.top/"
+    "icon": "Images",
+    "name": "图床",
+    "desc": "图片外链与上传",
+    "link": "https://lsky.suzo.top/"
   }
 ]

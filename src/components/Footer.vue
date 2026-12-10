@@ -11,15 +11,15 @@
           {{ fullYear }}
           <a :href="siteUrl">{{ siteAnthor }}</a>
         </span>
-        <!-- 以下信息请不要修改哦 -->
+        <!-- 上游项目署名：本站基于 imsyy/home 二次开发，遵循 MIT 协议保留原作者信息 -->
         <span class="hidden">
           &amp;&nbsp;Made&nbsp;by
-          <a :href="config.github" target="_blank">
-            {{ config.author }}
+          <a :href="upstream.github" target="_blank" rel="noopener noreferrer">
+            {{ upstream.author }}
           </a>
         </span>
         <!-- 站点备案 -->
-        <a v-if="siteIcp" href="https://beian.miit.gov.cn" target="_blank">
+        <a v-if="siteIcp" href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer">
           &amp;
           {{ siteIcp }}
         </a>
@@ -40,10 +40,15 @@
 <script setup>
 import { MusicOne } from "@icon-park/vue-next";
 import { mainStore } from "@/store";
-import config from "@/../package.json";
 
 const store = mainStore();
 const fullYear = new Date().getFullYear();
+
+// 上游项目（MIT 协议要求保留原作者署名）
+const upstream = {
+  author: "imsyy",
+  github: "https://github.com/imsyy/home",
+};
 
 // 加载配置数据
 const siteStartDate = ref(import.meta.env.VITE_SITE_START);
@@ -51,7 +56,7 @@ const siteIcp = ref(import.meta.env.VITE_SITE_ICP);
 const siteAnthor = ref(import.meta.env.VITE_SITE_ANTHOR);
 const siteUrl = computed(() => {
   const url = import.meta.env.VITE_SITE_URL;
-  if (!url) return "https://www.imsyy.top";
+  if (!url) return "https://suzo.top";
   // 判断协议前缀
   if (!url.startsWith("http://") && !url.startsWith("https://")) {
     return "//" + url;

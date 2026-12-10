@@ -63,7 +63,7 @@ const closeShow = ref(false);
 // 站点链接
 const siteUrl = computed(() => {
   const url = import.meta.env.VITE_SITE_URL;
-  if (!url) return "imsyy.top".split(".");
+  if (!url) return "suzo.top".split(".");
   // 判断协议前缀
   if (url.startsWith("http://") || url.startsWith("https://")) {
     const urlFormat = url.replace(/^(https?:\/\/)/, "");
@@ -85,7 +85,7 @@ const upData = reactive({
 
 // 跳转源代码仓库
 const jumpTo = (url) => {
-  window.open(url);
+  window.open(url, "_blank", "noopener");
 };
 </script>
 
@@ -132,7 +132,7 @@ const jumpTo = (url) => {
 
       .logo {
         transform: translateY(-8%);
-        font-family: "Pacifico-Regular";
+        font-family: "Pacifico-Regular", cursive;
         padding-left: 22px;
         width: 100%;
         height: 260px;
@@ -154,7 +154,7 @@ const jumpTo = (url) => {
 
         .num {
           font-size: 2rem;
-          font-family: "Pacifico-Regular";
+          font-family: "Pacifico-Regular", cursive;
         }
 
         .github {

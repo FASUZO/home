@@ -1,0 +1,8 @@
+# https://suzo.top/robots.txt
+# 本站为个人主页，允许搜索引擎收录
+
+User-agent: *
+Allow: /
+
+# 不索引构建产物中的 source map
+Disallow: /*.map$

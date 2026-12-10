@@ -106,7 +106,12 @@ export default ({ mode }) =>
       preprocessorOptions: {
         scss: {
           charset: false,
-          additionalData: `@import "./src/style/global.scss";`,
+          // global.scss 改为在 main.js 中引入一次，不再向每个 SFC 注入
+          // （原 additionalData 会把全局样式重复编译进每个组件，导致 CSS 膨胀）
+          quietDeps: true, // 静默 node_modules 依赖中的 Sass 弃用告警
+          // legacy-js-api：Vite 4 仅支持 Sass 旧版 JS API，升级到 Vite ≥5.4 后可改用 api: "modern-compiler"
+          // import：仅剩 swiper 等第三方样式仍在使用 @import，自有代码已无 @import
+          silenceDeprecations: ["legacy-js-api", "import"],
         },
       },
     },

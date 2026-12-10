@@ -111,7 +111,9 @@ onBeforeUnmount(() => {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      // 天气区域未配置 Key 时不渲染，此时时间块整体居中，避免卡片底部留白
+      justify-content: center;
+      gap: 8px;
       animation: fade 0.5s;
       .time {
         font-size: 1.1rem;

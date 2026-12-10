@@ -12,14 +12,10 @@
     </span>
     <span class="sm-hidden">{{ weatherData.weather.windpower }}&nbsp;级</span>
   </div>
-  <div class="weather" v-else>
-    <span>天气数据获取失败</span>
-  </div>
 </template>
 
 <script setup>
-import { getAdcode, getWeather, getOtherWeather } from "@/api";
-import { Error } from "@icon-park/vue-next";
+import { getAdcode, getWeather } from "@/api";
 
 // 高德开发者 Key
 const mainKey = import.meta.env.VITE_WEATHER_KEY;
@@ -38,72 +34,35 @@ const weatherData = reactive({
   },
 });
 
-// 获取天气数据
+// 获取天气数据（高德开放平台）
+// 未配置 VITE_WEATHER_KEY 时不发起请求，天气区域整体隐藏
 const getWeatherData = () => {
-  // 获取地理位置信息
-  if (!mainKey) {
-    getOtherWeather()
-      .then((res) => {
-        console.log(res);
-        const data = res.result;
-        weatherData.adCode = {
-          city: data.city.name,
-          adcode: data.city.cityId,
-        };
-        weatherData.weather = {
-          weather: data.condition.condition,
-          temperature: data.condition.temp,
-          winddirection: data.condition.windDir,
-          windpower: data.condition.windLevel,
-        };
-      })
-      .catch((err) => {
-        console.error("天气信息获取失败:" + err);
-        onError("天气信息获取失败");
-      });
-  } else {
-    getAdcode(mainKey)
-      .then((res) => {
-        weatherData.adCode = {
-          city: res.city,
-          adcode: res.adcode,
-        };
-        // 获取天气信息
-        getWeather(mainKey, weatherData.adCode.adcode)
-          .then((res) => {
-            weatherData.weather = {
-              weather: res.lives[0].weather,
-              temperature: res.lives[0].temperature,
-              winddirection: res.lives[0].winddirection,
-              windpower: res.lives[0].windpower,
-            };
-          })
-          .catch((err) => {
-            console.error("天气信息获取失败:" + err);
-            onError("天气信息获取失败");
-          });
-      })
-      .catch((err) => {
-        console.error("地理位置获取失败:" + err);
-        onError("地理位置获取失败");
-      });
-  }
-};
-
-// 报错信息
-const onError = (message) => {
-  ElMessage({
-    message,
-    icon: h(Error, {
-      theme: "filled",
-      fill: "#efefef",
-    }),
-  });
-  console.error(message);
+  getAdcode(mainKey)
+    .then((res) => {
+      weatherData.adCode = {
+        city: res.city,
+        adcode: res.adcode,
+      };
+      return getWeather(mainKey, res.adcode);
+    })
+    .then((res) => {
+      const live = res.lives?.[0];
+      if (!live) return;
+      weatherData.weather = {
+        weather: live.weather,
+        temperature: live.temperature,
+        winddirection: live.winddirection,
+        windpower: live.windpower,
+      };
+    })
+    .catch((err) => {
+      // 仅记录日志，界面不展示错误文案
+      console.error("天气信息获取失败:", err);
+    });
 };
 
 onMounted(() => {
-  // 调用获取天气
+  if (!mainKey) return;
   getWeatherData();
 });
 </script>

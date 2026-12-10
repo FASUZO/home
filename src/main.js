@@ -1,4 +1,5 @@
 import { createApp } from "vue";
+import "@/style/global.scss";
 import "@/style/style.scss";
 import App from "@/App.vue";
 // 引入 pinia

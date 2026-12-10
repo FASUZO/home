@@ -16,6 +16,7 @@
         class="down"
         :href="bgUrl"
         target="_blank"
+        rel="noopener noreferrer"
       >
         下载壁纸
       </a>

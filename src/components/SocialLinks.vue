@@ -7,6 +7,7 @@
         :key="item.name"
         :href="item.url"
         target="_blank"
+        rel="noopener noreferrer"
         @mouseenter="socialTip = item.tip"
         @mouseleave="socialTip = '通过这里联系我吧'"
       >
